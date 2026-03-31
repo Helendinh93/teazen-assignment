@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAZEN Amazon — eCom Operator Assignment</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E6E1;
+    --border-light: #F0EDE8;
+    --text: #1A1A18;
+    --text-muted: #6B6860;
+    --text-light: #9B9890;
+    --green-dark: #1A3C34;
+    --green: #2D6A4F;
+    --green-mid: #52B788;
+    --green-light: #D8F3DC;
+    --red: #C0392B;
+    --red-light: #FDECEA;
+    --orange: #E67E22;
+    --orange-light: #FEF3E2;
+    --blue: #2471A3;
+    --blue-light: #EBF5FB;
+    --yellow: #F39C12;
+    --yellow-light: #FEF9E7;
+    --purple: #7D3C98;
+    --purple-light: #F5EEF8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 40px 120px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--green-dark);
+    border-radius: 16px;
+    padding: 48px 52px;
+    margin-bottom: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.12);
+  }
+  .cover::after {
+    content: '';
+    position: absolute; bottom: -40px; right: 60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.07);
+  }
+  .cover-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--green-mid);
+    border: 1px solid rgba(82,183,136,0.35);
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: #fff;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+  .cover h1 em { color: var(--green-mid); font-style: italic; }
+  .cover-sub { color: rgba(255,255,255,0.65); font-size: 14px; margin-bottom: 36px; }
+  .cover-stats { display: flex; gap: 20px; flex-wrap: wrap; }
+  .cover-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    min-width: 130px;
+  }
+  .cover-stat .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; color: #fff; line-height: 1; margin-bottom: 4px;
+  }
+  .cover-stat .val.warn   { color: #F5C518; }
+  .cover-stat .val.danger { color: #FF6B6B; }
+  .cover-stat .lbl {
+    font-size: 10.5px; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ── SECTION ── */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-light); margin-bottom: 5px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--text); margin-bottom: 22px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    background: var(--green-dark); color: #fff; padding: 3px 9px; border-radius: 5px;
+  }
+  .section { margin-bottom: 60px; }
+  .divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+  /* ── KPI GRID ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 8px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 17px 19px; position: relative; overflow: hidden;
+  }
+  .kpi-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; border-radius: 12px 12px 0 0;
+  }
+  .kpi-card.ok::after     { background: var(--green-mid); }
+  .kpi-card.warn::after   { background: var(--orange); }
+  .kpi-card.danger::after { background: var(--red); }
+  .kpi-card.neutral::after{ background: var(--border); }
+  .kpi-card .k-label { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+  .kpi-card .k-val   { font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1; margin-bottom: 4px; }
+  .kpi-card.ok .k-val     { color: var(--green); }
+  .kpi-card.warn .k-val   { color: var(--orange); }
+  .kpi-card.danger .k-val { color: var(--red); }
+  .kpi-card.neutral .k-val{ color: var(--text); }
+  .kpi-card .k-sub { font-size: 11px; color: var(--text-light); }
+  .k-badge {
+    display: inline-block; font-size: 9.5px; padding: 1px 7px;
+    border-radius: 99px; font-weight: 600; margin-left: 4px; vertical-align: middle;
+  }
+  .badge-warn   { background: var(--orange-light); color: var(--orange); }
+  .badge-ok     { background: var(--green-light);  color: var(--green); }
+  .badge-danger { background: var(--red-light);    color: var(--red); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    display: flex; gap: 13px; align-items: flex-start;
+    border-radius: 10px; padding: 13px 17px; margin-top: 14px;
+    font-size: 13px; color: var(--text); line-height: 1.65;
+  }
+  .callout.yellow { background: var(--yellow-light); border: 1px solid rgba(243,156,18,0.25); }
+  .callout.blue   { background: var(--blue-light);   border: 1px solid rgba(36,113,163,0.2); }
+  .callout.green  { background: var(--green-light);  border: 1px solid rgba(45,106,79,0.2); }
+  .callout-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DIAGNOSIS ── */
+  .issue-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0; margin-bottom: 14px; overflow: hidden;
+  }
+  .issue-card-header {
+    display: flex; align-items: center; gap: 14px; padding: 18px 24px 14px;
+  }
+  .issue-num {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 17px; color: #fff; flex-shrink: 0;
+  }
+  .issue-num.p1 { background: var(--green); }
+  .issue-num.p2 { background: var(--red); }
+  .issue-num.p3 { background: var(--orange); }
+  .issue-title  { font-weight: 600; font-size: 15px; color: var(--text); flex: 1; }
+  .impact-tag {
+    font-size: 11px; font-weight: 600; padding: 4px 12px;
+    border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+  }
+  .impact-tag.conv { background: var(--green-light);  color: var(--green); }
+  .impact-tag.rev  { background: var(--red-light);    color: var(--red); }
+  .impact-tag.ltv  { background: var(--orange-light); color: var(--orange); }
+  .issue-body  { padding: 0 24px 18px; }
+  .issue-why   { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; margin-bottom: 12px; }
+
+  .evidence-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .ev-chip {
+    font-size: 11.5px; padding: 3px 11px; border-radius: 99px; font-weight: 500;
+  }
+  .ev-chip.red    { background: var(--red-light);    color: var(--red); }
+  .ev-chip.orange { background: var(--orange-light); color: var(--orange); }
+  .ev-chip.green  { background: var(--green-light);  color: var(--green); }
+  .ev-chip.blue   { background: var(--blue-light);   color: var(--blue); }
+  .ev-chip.purple { background: var(--purple-light); color: var(--purple); }
+
+  .impact-box {
+    background: var(--bg); border: 1px solid var(--border-light);
+    border-radius: 8px; padding: 10px 14px; font-size: 13px;
+    color: var(--text-muted); margin-top: 10px;
+  }
+  .impact-box strong { color: var(--text); }
+
+  /* ── ACTION SECTIONS ── */
+  .action-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 18px;
+  }
+  .action-section-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px; border-bottom: 1px solid var(--border-light);
+  }
+  .action-section-num {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .asn-green  { background: var(--green); }
+  .asn-red    { background: var(--red); }
+  .asn-orange { background: var(--orange); }
+  .asn-blue   { background: var(--blue); }
+  .action-section-title { font-weight: 600; font-size: 14.5px; color: var(--text); }
+  .action-section-tag {
+    margin-left: auto; font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+  }
+  .ast-high { background: var(--red-light);    color: var(--red); }
+  .ast-med  { background: var(--orange-light); color: var(--orange); }
+  .ast-low  { background: var(--blue-light);   color: var(--blue); }
+  .action-section-body { padding: 16px 20px; }
+
+  .sub-section { margin-bottom: 16px; }
+  .sub-section:last-child { margin-bottom: 0; }
+  .sub-title {
+    font-size: 12.5px; font-weight: 600; color: var(--green-dark);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
+  }
+  .sub-title::before {
+    content: ''; display: inline-block; width: 3px; height: 14px;
+    background: var(--green-mid); border-radius: 2px; flex-shrink: 0;
+  }
+
+  .action-item {
+    display: flex; gap: 9px; margin-bottom: 9px;
+    font-size: 13px; color: var(--text); line-height: 1.6; align-items: flex-start;
+  }
+  .action-item:last-child { margin-bottom: 0; }
+  .action-dot {
+    width: 19px; height: 19px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 2px;
+  }
+  .ad-green  { background: var(--green); }
+  .ad-red    { background: var(--red); }
+  .ad-orange { background: var(--orange); }
+  .ad-blue   { background: var(--blue); }
+
+  .action-target {
+    background: var(--green-light); color: var(--green-dark);
+    font-size: 11.5px; font-weight: 600; padding: 7px 13px; border-radius: 8px;
+    margin-top: 12px; font-family: 'JetBrains Mono', monospace; display: inline-block;
+  }
+
+  /* ── IDEA CARDS ── */
+  .idea-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 16px;
+  }
+  .idea-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 17px 22px; border-bottom: 1px solid var(--border-light);
+  }
+  .idea-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .ii-green  { background: var(--green-light); }
+  .ii-orange { background: var(--orange-light); }
+  .ii-blue   { background: var(--blue-light); }
+  .idea-header-text h3 { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .idea-header-text p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .idea-body { padding: 18px 22px; }
+  .idea-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-bottom: 11px; align-items: start; }
+  .idea-row:last-child { margin-bottom: 0; }
+  .idea-row-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-light); padding-top: 2px;
+  }
+  .idea-row-val { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+  .idea-row-val strong { color: var(--green-dark); }
+  .idea-row-val em     { color: var(--orange); font-style: normal; font-weight: 500; }
+
+  /* ── ROADMAP ── */
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 24px; }
+  .roadmap-phase { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .roadmap-phase-header { padding: 10px 13px; font-size: 12px; font-weight: 600; color: #fff; line-height: 1.35; }
+  .rph-green  { background: var(--green); }
+  .rph-red    { background: var(--red); }
+  .rph-orange { background: var(--orange); }
+  .rph-dark   { background: var(--green-dark); }
+  .roadmap-phase-time { font-size: 9.5px; font-weight: 400; opacity: 0.8; display: block; margin-top: 1px; }
+  .roadmap-phase-body { padding: 11px 13px; }
+  .roadmap-item {
+    font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px;
+    display: flex; gap: 5px; align-items: flex-start; line-height: 1.5;
+  }
+  .roadmap-item::before { content: '→'; color: var(--text-light); flex-shrink: 0; }
+
+  /* ── KPI TARGETS ── */
+  .kpi-targets { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .kpi-targets-header { background: var(--green-dark); color: #fff; padding: 11px 20px; font-size: 13px; font-weight: 600; }
+  .kpi-targets-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .kpi-target-cell { padding: 15px 18px; border-right: 1px solid var(--border); }
+  .kpi-target-cell:last-child { border-right: none; }
+  .kpi-target-cell .metric { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-target-cell .arrow  { font-size: 13px; font-weight: 600; }
+  .kpi-target-cell .arrow .from { color: var(--red); text-decoration: line-through; text-decoration-color: rgba(192,57,43,0.4); }
+  .kpi-target-cell .arrow .to   { color: var(--green); }
+
+  /* ── TASK 2 ── */
+  .exp-header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #1e4a40 100%);
+    border-radius: 14px 14px 0 0; padding: 20px 28px; color: #fff;
+  }
+  .exp-header .role {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--green-mid); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .exp-header h3 { font-family: 'DM Serif Display', serif; font-size: 21px; color: #fff; margin-bottom: 4px; }
+  .exp-header .channels { font-size: 12.5px; color: rgba(255,255,255,0.6); }
+  .exp-body {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: none; border-radius: 0 0 14px 14px; overflow: hidden;
+  }
+  .exp-row { display: grid; grid-template-columns: 150px 1fr; border-bottom: 1px solid var(--border-light); }
+  .exp-row:last-child { border-bottom: none; }
+  .exp-row-label {
+    padding: 17px 18px; background: #FAFAF8; border-right: 1px solid var(--border-light);
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); display: flex; align-items: flex-start; padding-top: 19px;
+  }
+  .exp-row-val { padding: 17px 22px; font-size: 13.5px; color: var(--text); line-height: 1.7; }
+  .exp-row-val ul { padding-left: 17px; }
+  .exp-row-val ul li { margin-bottom: 5px; }
+
+  .tag-pill { display: inline-block; background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 99px; margin: 2px 3px 2px 0; }
+  .tag-pill.orange { background: var(--orange-light); color: var(--orange); }
+  .tag-pill.blue   { background: var(--blue-light);   color: var(--blue); }
+
+  .result-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .result-badge { background: var(--green-light); border: 1px solid rgba(45,106,79,0.2); border-radius: 10px; padding: 10px 15px; display: flex; flex-direction: column; }
+  .result-badge .r-val { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--green); line-height: 1; }
+  .result-badge .r-lbl { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+
+  /* ── TOC ── */
+  .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 19px 22px; margin-bottom: 48px; }
+  .toc-title { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 13px; }
+  .toc-item { display: flex; align-items: center; gap: 11px; font-size: 13px; color: var(--text); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border-light); }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-light); min-width: 26px; }
+  .toc-item:hover { color: var(--green); }
+
+  /* ── FOOTER ── */
+  .footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-left  { font-size: 11.5px; color: var(--text-light); }
+  .footer-right { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ COVER ══ -->
+  <div class="cover">
+    <div class="cover-tag">Amapress × TEAZEN · eCom Operator Assignment</div>
+    <h1>Amazon Store Analysis<br>& <em>Growth Proposal</em></h1>
+    <p class="cover-sub">TEAZEN Lemon Kombucha — Korea's #1 Kombucha Brand · 400M+ sticks sold globally</p>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="val">$15,600</div>
+        <div class="lbl">Monthly Revenue</div>
+      </div>
+      <div class="cover-stat">
+        <div class="val">4.3 ★</div>
+        <div class="lbl">Rating (312 reviews)</div>
+      </div>
+      <div class="cover-stat">
+        <div class="val warn">42%</div>
+        <div class="lbl">ACoS (Target ≤30%)</div>
+      </div>
+      <div class="cover-stat">
+        <div class="val danger">18%</div>
+        <div class="lbl">Subscribe & Save Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOC ══ -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <a href="#snapshot" class="toc-item"><span class="toc-num">01</span> Situation Snapshot — Key metrics at a glance</a>
+    <a href="#diagnosis" class="toc-item"><span class="toc-num">02</span> Diagnosis — 3 core issues & prioritization rationale</a>
+    <a href="#shortterm" class="toc-item"><span class="toc-num">03</span> Short-Term Action Plan — Within 4 weeks</a>
+    <a href="#midterm" class="toc-item"><span class="toc-num">04</span> Mid-Term Growth Ideas — 1–3 months</a>
+    <a href="#roadmap" class="toc-item"><span class="toc-num">05</span> Execution Roadmap & Target KPIs</a>
+    <a href="#task2" class="toc-item"><span class="toc-num">06</span> Task 2 — My eCom Operations Experience</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 01 SNAPSHOT -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="snapshot">
+    <div class="section-label">Task 1-A · Context</div>
+    <div class="section-title"><span class="num">01</span> Situation Snapshot</div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card neutral">
+        <div class="k-label">Monthly Revenue</div>
+        <div class="k-val">$15,600</div>
+        <div class="k-sub">~1,200 units / month</div>
+      </div>
+      <div class="kpi-card neutral">
+        <div class="k-label">Amazon BSR</div>
+        <div class="k-val">#1,840</div>
+        <div class="k-sub">Powdered Drink Mixes</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="k-label">Customer Rating</div>
+        <div class="k-val">4.3 ★</div>
+        <div class="k-sub">312 reviews <span class="k-badge badge-warn">Not strong enough to scale</span></div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="k-label">Subscribe & Save Rate</div>
+        <div class="k-val">18%</div>
+        <div class="k-sub">Category avg: 28–35% <span class="k-badge badge-danger">−10 pts</span></div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="k-label">Advertising ACoS</div>
+        <div class="k-val">42%</div>
+        <div class="k-sub">Internal target: ≤30% <span class="k-badge badge-danger">+12 pts</span></div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="k-label">Inventory Status</div>
+        <div class="k-val">60+ Days</div>
+        <div class="k-sub">Healthy stock <span class="k-badge badge-ok">✓</span></div>
+      </div>
+    </div>
+
+    <div class="callout yellow">
+      <span class="callout-icon">📌</span>
+      <span><strong>Note:</strong> A+ Content is live but only in a basic version — brand storytelling is largely untapped. The Variety Pack (20 sticks, 5 flavors), launched 3 months ago, is an underutilized strategic asset that plays a central role in the mid-term plan.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 02 DIAGNOSIS -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="diagnosis">
+    <div class="section-label">Task 1-A · Diagnosis</div>
+    <div class="section-title"><span class="num">02</span> 3 Core Issues — Why This Priority Order?</div>
+
+    <!-- Issue 1 -->
+    <div class="issue-card">
+      <div class="issue-card-header">
+        <div class="issue-num p1">#1</div>
+        <div class="issue-title">Low Conversion Due to Product Perception — The Root Barrier to Growth</div>
+        <div class="impact-tag conv">🎯 Conversion & Scale</div>
+      </div>
+      <div class="issue-body">
+        <p class="issue-why">
+          A 4.3★ rating sounds decent, but for a product that needs to scale aggressively on Amazon, it's <strong>not strong enough</strong>. The more critical issue lies in the <em>content</em> of the negative reviews: customers are fundamentally misunderstanding the product. When someone searches for "kombucha," they expect a naturally fermented, not-too-sweet drink with live cultures — and the current listing is failing to set that expectation correctly before they buy.
+        </p>
+        <p class="issue-why">
+          The result is a vicious cycle: unclear listing → wrong expectations → negative reviews accumulate → conversion rate drops → ACoS rises because more ad spend is needed to generate the same number of orders. <strong>This is Priority #1 because fixing it will naturally improve both ACoS and S&S rate downstream.</strong>
+        </p>
+        <div class="evidence-list">
+          <span class="ev-chip red">"Artificial taste"</span>
+          <span class="ev-chip red">"Too sweet"</span>
+          <span class="ev-chip red">"Not real kombucha"</span>
+          <span class="ev-chip orange">4.3★ rating — not strong enough to scale</span>
+          <span class="ev-chip blue">A+ Content doesn't explain the powder format clearly</span>
+        </div>
+        <div class="impact-box">
+          <strong>Compounding impact:</strong> Every negative perception review suppresses conversion for every future shopper who reads it. With 312 reviews, even 10–15% of reviews carrying these themes is quietly undermining the entire purchase funnel — and no ad strategy can compensate for a product page that fails to convert.
+        </div>
+      </div>
+    </div>
+
+    <!-- Issue 2 -->
+    <div class="issue-card">
+      <div class="issue-card-header">
+        <div class="issue-num p2">#2</div>
+        <div class="issue-title">ACoS at 42% — Burning margin on every order, no room to reinvest</div>
+        <div class="impact-tag rev">⚡ Margin & Profitability</div>
+      </div>
+      <div class="issue-body">
+        <p class="issue-why">
+          With $15,600/month in revenue and a 42% ACoS, an estimated <strong>~$6,500+/month</strong> is being consumed by advertising — nearly half of revenue just to sustain traffic. This signals an unoptimized campaign structure: non-converting keywords haven't been filtered out, budget allocation lacks strategic discipline, and there's no cost-control mechanism at the ASIN level.
+        </p>
+        <p class="issue-why">
+          High ACoS is both a downstream consequence of Issue #1 (low conversion drives up effective CPC) and an independent structural problem in how campaigns are managed. Both must be addressed in parallel: improve conversion (reduce CPA) while restructuring the campaigns themselves (cut wasted CPC spend).
+        </p>
+        <div class="evidence-list">
+          <span class="ev-chip red">ACoS 42% vs. target 30%</span>
+          <span class="ev-chip red">~$6,500+/month in ad spend</span>
+          <span class="ev-chip orange">No data on budget allocation by keyword group</span>
+          <span class="ev-chip blue">Low CVR → high CPA → high ACoS feedback loop</span>
+        </div>
+        <div class="impact-box">
+          <strong>Impact:</strong> At 42% ACoS with a $12.99 price point, each ad-driven order leaves only ~$7.53 to cover COGS, fulfillment, and overhead. If product margins aren't wide enough, the store is operating at break-even or a loss on every ad sale — with zero capacity to scale or test new initiatives.
+        </div>
+      </div>
+    </div>
+
+    <!-- Issue 3 -->
+    <div class="issue-card">
+      <div class="issue-card-header">
+        <div class="issue-num p3">#3</div>
+        <div class="issue-title">Subscribe & Save at 18% — Leaving LTV untapped for a daily-use product</div>
+        <div class="impact-tag ltv">📈 LTV & Recurring Revenue</div>
+      </div>
+      <div class="issue-body">
+        <p class="issue-why">
+          Kombucha is a daily health drink — exactly the type of product with the highest S&S potential. Yet the rate sits at 18%, a full 10–17 points below the category average (28–35%). This isn't a product problem; it's a <strong>positioning failure</strong>: the listing hasn't framed TEAZEN as a daily wellness routine, and there's no mechanism to actively encourage subscription before a shopper leaves the page.
+        </p>
+        <p class="issue-why">
+          S&S rate is also directly linked to Issue #1: when shoppers aren't confident they'll enjoy the product (due to perception ambiguity), they won't commit to a subscription on the first visit. Resolving perception will organically lift S&S — but dedicated tactical actions are still needed to accelerate the rate of improvement.
+        </p>
+        <div class="evidence-list">
+          <span class="ev-chip orange">S&S 18% vs. category avg 28–35%</span>
+          <span class="ev-chip orange">Gap of ≥10 percentage points</span>
+          <span class="ev-chip blue">Listing doesn't clearly highlight S&S benefits</span>
+          <span class="ev-chip purple">No post-purchase email nurture sequence in place</span>
+        </div>
+        <div class="impact-box">
+          <strong>Compounding impact:</strong> Every percentage point added to S&S translates to more automatic monthly reorders at zero incremental ad spend. Moving from 18% to 28% S&S, with 1,200 orders/month as the base, means roughly <strong>+120 additional reorders/month at CAC = $0</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 03 SHORT-TERM ACTION PLAN -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="shortterm">
+    <div class="section-label">Task 1-B · Execution</div>
+    <div class="section-title"><span class="num">03</span> Short-Term Action Plan — Within 4 Weeks</div>
+
+    <!-- Action 1: Conversion optimization -->
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-num asn-green">1</div>
+        <div class="action-section-title">Optimize Conversion — Highest Priority (Week 1–3)</div>
+        <span class="action-section-tag ast-high">High Priority</span>
+      </div>
+      <div class="action-section-body">
+
+        <div class="sub-section">
+          <div class="sub-title">A. Listing Copy Optimization</div>
+          <div class="action-item"><div class="action-dot ad-green">1</div><span>Rewrite the title: front-load keywords that directly address customer concerns — <strong>"Low Sugar · Real Fermented Tea · No Artificial Flavor"</strong></span></div>
+          <div class="action-item"><div class="action-dot ad-green">2</div><span>Rewrite all 5 bullet points: lead with low sugar, real fermentation, no artificial ingredients, Korean origin, and flexible use (cold water / sparkling water)</span></div>
+          <div class="action-item"><div class="action-dot ad-green">3</div><span>Add a comparison table in A+ Content: <strong>TEAZEN vs. Traditional Kombucha</strong> — explain why the powder format is more convenient while preserving all the benefits</span></div>
+          <div class="action-item"><div class="action-dot ad-green">4</div><span>Add FAQ section to the listing: "Is this real kombucha?", "Why does it taste slightly sweet?", "How is this different from bottled kombucha?" — proactively handle the most common objections</span></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-title">B. A+ Content Upgrade</div>
+          <div class="action-item"><div class="action-dot ad-green">1</div><span>Module 1 — Brand story: <strong>Korea's #1 Kombucha Brand, 400M+ sticks sold</strong> — establish credibility at the top of the page immediately</span></div>
+          <div class="action-item"><div class="action-dot ad-green">2</div><span>Module 2 — Explain the powder format: why powder form preserves live cultures effectively, is more convenient than bottled kombucha, and more cost-efficient</span></div>
+          <div class="action-item"><div class="action-dot ad-green">3</div><span>Module 3 — Ingredient transparency: list all ingredients clearly, prominently highlight "No Artificial Colors / Flavors / Preservatives"</span></div>
+          <div class="action-item"><div class="action-dot ad-green">4</div><span>Final module — Subscribe & Save CTA: position as a "daily health routine," not just a discount — highlight saving 10–15% every month</span></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-title">C. Product Image Optimization</div>
+          <div class="action-item"><div class="action-dot ad-green">1</div><span>Images 2–3: add flavor infographic — describe the taste profile of Lemon specifically (mild tartness, fresh, tea finish) rather than just the flavor name</span></div>
+          <div class="action-item"><div class="action-dot ad-green">2</div><span>Image 4: usage guide — how to prepare with cold water, sparkling water, or in a smoothie, with suggested serving amounts</span></div>
+          <div class="action-item"><div class="action-dot ad-green">3</div><span>Image 5: target audience — fitness enthusiasts, gut health followers, soda replacement seekers; include real lifestyle use-case shots</span></div>
+        </div>
+
+        <div class="action-target">🎯 Target: improve CVR by +15–20% after full listing update is live</div>
+      </div>
+    </div>
+
+    <!-- Action 2: Review management -->
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-num asn-blue">2</div>
+        <div class="action-section-title">Review Management & Improvement (Week 1–4, ongoing in parallel)</div>
+        <span class="action-section-tag ast-high">High Priority</span>
+      </div>
+      <div class="action-section-body">
+        <div class="action-item"><div class="action-dot ad-blue">1</div><span>Audit all 1–2★ reviews: cluster by theme (taste, sweetness, wrong expectations, packaging…) → identify the top 3 issues that need to be addressed immediately</span></div>
+        <div class="action-item"><div class="action-dot ad-blue">2</div><span>Proactively respond to every negative perception review: correct the misunderstanding, explain the product clearly, and offer a solution — demonstrating a responsive, professional brand</span></div>
+        <div class="action-item"><div class="action-dot ad-blue">3</div><span>Increase positive review volume: enroll in the <strong>Amazon Vine</strong> program to receive reviews from trusted Vine Voices</span></div>
+        <div class="action-item"><div class="action-dot ad-blue">4</div><span>Set up an automated "Request a Review" follow-up (using Amazon's built-in tool) to ensure satisfied buyers are consistently prompted to leave feedback</span></div>
+        <div class="action-target">🎯 Target: reach 4.5★+ rating within 60 days; reduce share of ≤2★ perception reviews</div>
+      </div>
+    </div>
+
+    <!-- Action 3: Ads optimization -->
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-num asn-red">3</div>
+        <div class="action-section-title">Advertising Optimization — Reduce ACoS from 42% to ≤30% (Week 1–2)</div>
+        <span class="action-section-tag ast-high">High Priority</span>
+      </div>
+      <div class="action-section-body">
+
+        <div class="sub-section">
+          <div class="sub-title">A. Keyword Filtering & Segmentation</div>
+          <div class="action-item"><div class="action-dot ad-red">1</div><span>Audit all active keywords: immediately pause any keyword with ACoS >60% and zero conversions in the past 30 days</span></div>
+          <div class="action-item"><div class="action-dot ad-red">2</div><span>Segment keywords into 3 distinct groups: <strong>Brand</strong> (TEAZEN, product name), <strong>Generic</strong> (kombucha powder, gut health drink), <strong>Competitor</strong> (rival brand names) — each with its own bid strategy and budget allocation</span></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-title">B. Campaign Restructure</div>
+          <div class="action-item"><div class="action-dot ad-red">1</div><span><strong>Exact Match:</strong> retain and scale top-converting keywords — this is the most reliable revenue source</span></div>
+          <div class="action-item"><div class="action-dot ad-red">2</div><span><strong>Phrase Match:</strong> use to test high-potential keyword variants under tight budget control</span></div>
+          <div class="action-item"><div class="action-dot ad-red">3</div><span><strong>Auto Campaign:</strong> keep on a low budget purely for keyword discovery — harvest new terms weekly, negate irrelevant ones</span></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-title">C. Ongoing Bid Optimization</div>
+          <div class="action-item"><div class="action-dot ad-red">1</div><span>Reduce bids by 20–30% on underperforming keywords (high ACoS, low conversion)</span></div>
+          <div class="action-item"><div class="action-dot ad-red">2</div><span>Increase bids on keywords with strong ROAS — fully exploit the highest-efficiency opportunities</span></div>
+          <div class="action-item"><div class="action-dot ad-red">3</div><span>Set daily budget caps per ASIN to prevent budget from flowing to weak SKUs; establish a weekly bid review cadence</span></div>
+        </div>
+
+        <div class="action-target">🎯 Target: ACoS ≤30% within 3 weeks; free up ~$1,800–2,000/month to reinvest into growth</div>
+      </div>
+    </div>
+
+    <!-- Action 4: S&S -->
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-num asn-orange">4</div>
+        <div class="action-section-title">Grow Subscribe & Save Rate — From 18% to 25%+ (Week 2–4)</div>
+        <span class="action-section-tag ast-med">Medium Priority</span>
+      </div>
+      <div class="action-section-body">
+        <div class="action-item"><div class="action-dot ad-orange">1</div><span>Add a clear S&S badge on the hero image: <strong>"Subscribe & Save 10–15% every month"</strong> — visible directly in search results before the shopper even clicks through</span></div>
+        <div class="action-item"><div class="action-dot ad-orange">2</div><span>Add S&S CTA to Bullet Point #1: "Set up automatic delivery — save 15%, never run out"</span></div>
+        <div class="action-item"><div class="action-dot ad-orange">3</div><span>Reposition S&S in A+ Content: not just "save money" but <strong>"your daily health routine, delivered automatically"</strong> — anchor S&S to lifestyle identity, not discount mechanics</span></div>
+        <div class="action-item"><div class="action-dot ad-orange">4</div><span>Set up a D+7 post-purchase email: prompt first-time buyers to enroll in S&S, leading with convenience + savings + never-run-out benefits</span></div>
+        <div class="action-item"><div class="action-dot ad-orange">5</div><span>Test a tiered discount: 10% off on the first S&S order → 15% from the second month onward — create a building incentive to retain subscribers</span></div>
+        <div class="action-target">🎯 Target: S&S rate ≥25% within 30 days (+120 auto-reorders/month at CAC = $0)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 04 MID-TERM GROWTH IDEAS -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="midterm">
+    <div class="section-label">Task 1-C · Strategy</div>
+    <div class="section-title"><span class="num">04</span> Mid-Term Growth Ideas — 1–3 Months</div>
+
+    <!-- Idea 1 -->
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-icon ii-green">💡</div>
+        <div class="idea-header-text">
+          <h3>Idea 1 — Scale the Variety Pack: solve the flavor barrier and build an acquisition funnel</h3>
+          <p>The Variety Pack is the direct answer to "I don't know if I'll like it" — use it as a low-risk entry point to pull shoppers into the subscription funnel</p>
+        </div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-row">
+          <div class="idea-row-label">Insight</div>
+          <div class="idea-row-val">Many shoppers don't commit because they're <em>unsure they'll enjoy the taste</em> — the biggest objection in the kombucha category. The Variety Pack (5 flavors) directly removes this barrier by reducing the risk of a first try. Once a shopper finds a favorite flavor, they have a concrete reason to subscribe to that specific SKU.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Tactic 1</div>
+          <div class="idea-row-val">Run dedicated Sponsored Products campaigns for the Variety Pack, targeting: <strong>competitor ASINs</strong> (shoppers browsing alternatives), and keywords like <strong>"try kombucha for the first time"</strong> and <strong>"kombucha variety pack"</strong> — audiences with no existing brand loyalty.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Tactic 2</div>
+          <div class="idea-row-val">Position the Variety Pack with copy: <strong>"Try all 5 flavors before choosing your favorite — zero risk."</strong> Inside the Variety Pack listing, cross-link to each individual SKU with a prominent S&S CTA.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Funnel</div>
+          <div class="idea-row-val"><strong>Variety Pack</strong> (trial) → <strong>Favorite Single SKU</strong> (repurchase) → <strong>Subscribe & Save</strong> (subscription). D+7 email: <em>"Found your favorite? Subscribe now — save 15% every month, automatically delivered."</em></div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Expected</div>
+          <div class="idea-row-val">Variety Pack builds a pool of new customers who've overcome the flavor objection → flavor loyalty naturally converts to S&S → LTV grows without increasing total ad budget.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Idea 2 -->
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-icon ii-orange">🌿</div>
+        <div class="idea-header-text">
+          <h3>Idea 2 — Seasonal & Lifestyle Campaigns: "Replace soda with kombucha"</h3>
+          <p>Leverage seasonal content angles to attract high-intent audiences — summer healthy hydration, New Year gut health reset</p>
+        </div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-row">
+          <div class="idea-row-label">Content Angles</div>
+          <div class="idea-row-val">
+            <strong>Summer (June–Aug):</strong> "The healthy drink that replaces soda and energy drinks." Target fitness enthusiasts, outdoor activity audiences.<br><br>
+            <strong>New Year (Jan–Feb):</strong> "New Year Gut Reset — take care of your digestive health from the inside out." Target gut health, detox, and wellness goal audiences.
+          </div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Tactic 1</div>
+          <div class="idea-row-val">Update <strong>Amazon Store</strong> and <strong>Amazon Posts</strong> to match each seasonal moment — real lifestyle content: images of TEAZEN after a workout, at a picnic, during a morning routine.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Tactic 2</div>
+          <div class="idea-row-val">Drive <strong>TikTok traffic to Amazon</strong>: short-form "day in my life" videos featuring TEAZEN, and a "7-day replace soda with kombucha" challenge. Amazon link in bio for direct attribution.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Keywords</div>
+          <div class="idea-row-val">Layer in seasonal keywords: <strong>"healthy summer drink"</strong>, <strong>"gut health reset"</strong>, <strong>"soda alternative"</strong>, <strong>"detox drink no sugar"</strong> — rising search volume, less competitive than generic "kombucha."</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Expected</div>
+          <div class="idea-row-val">Generate demand outside the existing category (competing beyond "kombucha") → expand audience reach → improve BSR and organic ranking in new adjacent subcategories.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Idea 3 -->
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-icon ii-blue">📦</div>
+        <div class="idea-header-text">
+          <h3>Idea 3 — Cross-Sell & AOV Growth: build the New → Favorite → Subscription funnel</h3>
+          <p>Leverage the existing product catalog to increase average order value and optimize every touchpoint in the customer journey</p>
+        </div>
+      </div>
+      <div class="idea-body">
+        <div class="idea-row">
+          <div class="idea-row-label">Cross-Sell</div>
+          <div class="idea-row-val">In the Lemon single-SKU listing (best seller): add an A+ module suggesting the <strong>Variety Pack</strong> for first-time buyers, and <strong>other flavor SKUs</strong> for returning customers — increasing the likelihood of multi-SKU purchases in the same session.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Boost AOV</div>
+          <div class="idea-row-val">Create a bundle suggestion: <strong>Lemon + One Other Flavor (e.g., Berry or Peach)</strong> as a "starter combo" at a small discount — encourages higher commitment per order and effectively lowers CAC.</div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Funnel</div>
+          <div class="idea-row-val">
+            <strong>New Customer</strong> → purchases Variety Pack (trial)<br>
+            <strong>Returning Customer</strong> → buys favorite single SKU (repurchase)<br>
+            <strong>Loyal Customer</strong> → Subscribe & Save + leaves organic review
+          </div>
+        </div>
+        <div class="idea-row">
+          <div class="idea-row-label">Expected</div>
+          <div class="idea-row-val">Higher AOV per order → better CAC amortization → improved ad efficiency with no increase in budget. A clear funnel allows each SKU to support the others instead of competing internally.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 05 ROADMAP -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="roadmap">
+    <div class="section-label">Execution Plan</div>
+    <div class="section-title"><span class="num">05</span> Execution Roadmap & Target KPIs</div>
+
+    <div class="roadmap">
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header rph-green">Listing & Ads Fix <span class="roadmap-phase-time">Week 1–2</span></div>
+        <div class="roadmap-phase-body">
+          <div class="roadmap-item">Audit & pause wasted keywords</div>
+          <div class="roadmap-item">Restructure into 3 campaign groups</div>
+          <div class="roadmap-item">Rewrite title & bullets</div>
+          <div class="roadmap-item">Respond to negative reviews</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header rph-orange">Content Upgrade <span class="roadmap-phase-time">Week 2–3</span></div>
+        <div class="roadmap-phase-body">
+          <div class="roadmap-item">A+ Content revamp (3 modules)</div>
+          <div class="roadmap-item">Update product images</div>
+          <div class="roadmap-item">Add FAQ to listing</div>
+          <div class="roadmap-item">Enroll in Amazon Vine</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header rph-red">S&S & Variety Push <span class="roadmap-phase-time">Week 3–4</span></div>
+        <div class="roadmap-phase-body">
+          <div class="roadmap-item">S&S badge on hero image</div>
+          <div class="roadmap-item">D+7 post-purchase email live</div>
+          <div class="roadmap-item">Variety Pack cross-sell active</div>
+          <div class="roadmap-item">Tiered discount test launched</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header rph-dark">Brand & Funnel Scale <span class="roadmap-phase-time">Month 2–3</span></div>
+        <div class="roadmap-phase-body">
+          <div class="roadmap-item">Seasonal campaign live</div>
+          <div class="roadmap-item">TikTok traffic → Amazon store</div>
+          <div class="roadmap-item">Cross-sell AOV funnel active</div>
+          <div class="roadmap-item">Reviews improve → scale ads</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-targets">
+      <div class="kpi-targets-header">🎯 Target KPIs — End of Month 3</div>
+      <div class="kpi-targets-grid">
+        <div class="kpi-target-cell">
+          <div class="metric">ACoS</div>
+          <div class="arrow"><span class="from">42%</span> → <span class="to">≤28%</span></div>
+        </div>
+        <div class="kpi-target-cell">
+          <div class="metric">Subscribe & Save</div>
+          <div class="arrow"><span class="from">18%</span> → <span class="to">28%+</span></div>
+        </div>
+        <div class="kpi-target-cell">
+          <div class="metric">Rating</div>
+          <div class="arrow"><span class="from">4.3★</span> → <span class="to">4.5★+</span></div>
+        </div>
+        <div class="kpi-target-cell">
+          <div class="metric">Monthly Revenue</div>
+          <div class="arrow"><span class="from">$15,600</span> → <span class="to">$20,000+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 06 TASK 2 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="task2">
+    <div class="section-label">Task 2 — Personal Experience</div>
+    <div class="section-title"><span class="num">06</span> My eCom Operations Experience</div>
+
+    <div>
+      <div class="exp-header">
+        <div class="role">Founder · Self-Operated Multi-Category Online Store</div>
+        <h3>Independent eCom Operator — Shopee Vietnam & TikTok Shop</h3>
+        <p class="channels">Consumer Electronics · Beauty Devices · Fashion Accessories &nbsp;|&nbsp; 2018 – 2025</p>
+      </div>
+      <div class="exp-body">
+
+        <div class="exp-row">
+          <div class="exp-row-label">Channel &<br>Category</div>
+          <div class="exp-row-val">
+            <span class="tag-pill">Shopee VN</span>
+            <span class="tag-pill orange">TikTok Shop</span>
+            <span class="tag-pill blue">Affiliate Marketing</span>
+            <br><br>
+            <strong>Product categories managed directly:</strong>
+            <ul>
+              <li><strong>Consumer Electronics:</strong> headphones, robot vacuums, charging cables, power banks</li>
+              <li><strong>Beauty Devices:</strong> pore vacuums, facial massage tools, facial cleansing devices, humidifiers</li>
+              <li><strong>Fashion Accessories:</strong> backpacks, handbags, wallets</li>
+              <li><em>2024–2025:</em> Transitioned to TikTok Affiliate Marketing — creating content and tracking commissions for fashion and beauty products</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-row-label">KPIs<br>Tracked</div>
+          <div class="exp-row-val">
+            As a solo founder, I set and tracked a combined set of performance metrics:
+            <ul>
+              <li><strong>Monthly GMV / Revenue</strong> — primary north-star metric</li>
+              <li><strong>ROAS</strong> on Shopee Ads (Flash Sale campaigns, Sponsored Products)</li>
+              <li><strong>Conversion rate & order cancellation rate</strong></li>
+              <li><strong>Shop rating & chat response speed</strong> — maintaining Preferred Seller status</li>
+              <li><strong>Repeat purchase rate</strong> — especially critical for beauty device customers</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-row-label">Key<br>Actions</div>
+          <div class="exp-row-val">
+            <ul>
+              <li>Independently researched and rotated product categories based on trend cycles and margin — pivoted from electronics to beauty devices when electronics margins compressed due to increasing competition</li>
+              <li>Optimized listings end-to-end: rewrote titles and descriptions based on real Shopee search data, ran A/B tests on hero images to improve CTR</li>
+              <li>Managed Flash Sale and voucher strategy: systematically joined Shopee's peak campaigns (11.11, 12.12, payday deals) to capitalize on organic traffic boosts</li>
+              <li>Self-taught Shopee Ads management: optimized by actual ROAS, paused non-converting keywords, reallocated budget to highest-performing SKUs</li>
+              <li>Built a customer service system: created standardized chat reply templates and a clear return policy — significantly reduced 1–2★ reviews caused by service issues</li>
+              <li>2024–2025: Rapidly pivoted to TikTok Affiliate when Shopee margins compressed — created short-form content for fashion and beauty products, tracked performance by affiliate link</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-row-label">Results</div>
+          <div class="exp-row-val">
+            <div class="result-row">
+              <div class="result-badge">
+                <div class="r-val">~$80K</div>
+                <div class="r-lbl">USD revenue/year (2019–2020 avg)</div>
+              </div>
+              <div class="result-badge">
+                <div class="r-val">6+ yrs</div>
+                <div class="r-lbl">Continuous operation (2018–2024)</div>
+              </div>
+              <div class="result-badge">
+                <div class="r-val">3</div>
+                <div class="r-lbl">Product categories managed simultaneously</div>
+              </div>
+            </div>
+            <br>
+            <ul>
+              <li>Sustained consistent revenue over multiple years in an increasingly competitive Shopee marketplace — with no external funding and no support team</li>
+              <li>Proactively pivoted to TikTok Affiliate (2024) when market conditions shifted — demonstrating fast platform learning and adaptability</li>
+              <li>Entirely self-taught across the full stack: ads, listing optimization, logistics, customer service, analytics — giving me a deep, hands-on understanding of end-to-end eCom operations</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout blue" style="margin-top: 20px;">
+      <span class="callout-icon">💬</span>
+      <span>Years of hands-on solo operation gave me a ground-level understanding of every pain point in this assignment: why ACoS climbs when a listing doesn't convert, why S&S stays low when a product isn't positioned as a daily routine, and why perception mismatches in reviews can quietly dismantle an entire purchase funnel even when the product itself is strong. That practical foundation is exactly what I'll bring to Amapress from day one.</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">Amapress × TEAZEN · eCom Operator Assignment · 2025</div>
+    <div class="footer-right">TASK 1 + TASK 2 · ALL IN ONE DOCUMENT</div>
+  </div>
+
+</div>
+</body>
+</html>
